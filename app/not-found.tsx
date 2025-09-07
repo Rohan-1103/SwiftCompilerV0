@@ -10,7 +10,7 @@ export default function NotFound() {
         <CardHeader>
           <div className="mx-auto mb-4 text-6xl font-bold text-muted-foreground">404</div>
           <CardTitle>Page Not Found</CardTitle>
-          <CardDescription>The page you're looking for doesn't exist or has been moved.</CardDescription>
+          <CardDescription>The page you&apos;re looking for doesn&apos;t exist or has been moved.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex flex-col sm:flex-row gap-2">

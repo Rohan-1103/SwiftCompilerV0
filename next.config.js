@@ -10,7 +10,6 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
-  swcMinify: true,
   env: {
     CUSTOM_KEY: process.env.CUSTOM_KEY,
   },
@@ -47,4 +46,4 @@ const nextConfig = {
   },
 }
 
-export default nextConfig
+module.exports = nextConfig

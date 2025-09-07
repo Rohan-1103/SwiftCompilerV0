@@ -69,6 +69,14 @@ public class Main {
 }`,
 }
 
+interface CompilationResponse {
+  success: boolean;
+  output: string;
+  error?: string;
+  executionTime?: number;
+  memoryUsage?: number;
+}
+
 export function CodeEditor({ selectedFile, projectId }: CodeEditorProps) {
   const [code, setCode] = useState(selectedFile?.content || sampleCode.javascript)
   const [input, setInput] = useState("")
@@ -116,14 +124,13 @@ export function CodeEditor({ selectedFile, projectId }: CodeEditorProps) {
           description: "File saved successfully",
         })
       } else {
-        const error = await response.json()
         toast({
           title: "Error",
-          description: error.message || "Failed to save file",
+          description: "Failed to save file",
           variant: "destructive",
         })
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to save file",
@@ -174,7 +181,7 @@ export function CodeEditor({ selectedFile, projectId }: CodeEditorProps) {
     let retryCount = 0
     const maxRetries = 3
 
-    const executeWithRetry = async (): Promise<any> => {
+    const executeWithRetry = async (): Promise<CompilationResponse> => {
       try {
         const response = await fetch("/api/compile", {
           method: "POST",
@@ -194,14 +201,14 @@ export function CodeEditor({ selectedFile, projectId }: CodeEditorProps) {
         }
 
         return await response.json()
-      } catch (error) {
+      } catch {
         retryCount++
         if (retryCount < maxRetries) {
           setOutput((prev) => prev + `\nRetrying... (${retryCount}/${maxRetries})\n`)
           await new Promise((resolve) => setTimeout(resolve, 1000))
           return executeWithRetry()
         }
-        throw error
+        throw new Error("Failed to execute code after multiple attempts")
       }
     }
 
@@ -231,7 +238,7 @@ export function CodeEditor({ selectedFile, projectId }: CodeEditorProps) {
           variant: "destructive",
         })
       }
-    } catch (error) {
+    } catch {
       setExecutionStatus("error")
       setOutput("Network error: Failed to execute code after multiple attempts")
       toast({

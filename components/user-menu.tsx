@@ -17,9 +17,15 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import type { User as SupabaseUser } from "@supabase/supabase-js"
 
+interface Profile {
+  display_name: string;
+  username: string;
+  avatar_url: string;
+}
+
 export function UserMenu() {
   const [user, setUser] = useState<SupabaseUser | null>(null)
-  const [profile, setProfile] = useState<any>(null)
+  const [profile, setProfile] = useState<Profile | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const router = useRouter()
   const supabase = createClient()

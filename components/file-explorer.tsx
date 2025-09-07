@@ -81,7 +81,7 @@ export function FileExplorer({ projectId, onFileSelect, selectedFileId }: FileEx
           variant: "destructive",
         })
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to fetch files",
@@ -132,7 +132,7 @@ export function FileExplorer({ projectId, onFileSelect, selectedFileId }: FileEx
           variant: "destructive",
         })
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to create file",
@@ -174,7 +174,7 @@ export function FileExplorer({ projectId, onFileSelect, selectedFileId }: FileEx
           variant: "destructive",
         })
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to rename file",
@@ -184,7 +184,7 @@ export function FileExplorer({ projectId, onFileSelect, selectedFileId }: FileEx
   }
 
   const handleDeleteFile = async (file: ProjectFile) => {
-    if (!confirm(`Are you sure you want to delete "${file.name}"? This action cannot be undone.`)) {
+    if (!confirm(`Are you sure you want to delete &quot;${file.name}&quot;? This action cannot be undone.`)) {
       return
     }
 
@@ -207,7 +207,7 @@ export function FileExplorer({ projectId, onFileSelect, selectedFileId }: FileEx
           variant: "destructive",
         })
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to delete file",
@@ -237,7 +237,7 @@ export function FileExplorer({ projectId, onFileSelect, selectedFileId }: FileEx
     }
 
     const ext = file.name.split(".").pop()?.toLowerCase()
-    const iconMap: Record<string, any> = {
+    const iconMap: Record<string, React.ElementType> = {
       js: Code,
       ts: Code,
       py: Code,
@@ -410,7 +410,7 @@ export function FileExplorer({ projectId, onFileSelect, selectedFileId }: FileEx
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>Rename {renamingFile?.file_type === "file" ? "File" : "Folder"}</DialogTitle>
-            <DialogDescription>Enter a new name for "{renamingFile?.name}".</DialogDescription>
+            <DialogDescription>Enter a new name for &quot;{renamingFile?.name}&quot;.</DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">

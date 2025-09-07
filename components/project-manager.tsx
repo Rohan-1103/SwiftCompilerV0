@@ -91,7 +91,7 @@ export function ProjectManager() {
           variant: "destructive",
         })
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to fetch projects",
@@ -136,7 +136,7 @@ export function ProjectManager() {
           variant: "destructive",
         })
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to create project",
@@ -180,7 +180,7 @@ export function ProjectManager() {
           variant: "destructive",
         })
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to update project",
@@ -213,7 +213,7 @@ export function ProjectManager() {
           variant: "destructive",
         })
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to delete project",

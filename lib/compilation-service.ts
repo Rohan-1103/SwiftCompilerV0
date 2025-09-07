@@ -55,10 +55,10 @@ export class CompilationService {
 
       // Mock console for capturing output
       const mockConsole = {
-        log: (...args: any[]) => output.push(args.map((arg) => String(arg)).join(" ")),
-        error: (...args: any[]) => errors.push(args.map((arg) => String(arg)).join(" ")),
-        warn: (...args: any[]) => output.push("WARNING: " + args.map((arg) => String(arg)).join(" ")),
-        info: (...args: any[]) => output.push("INFO: " + args.map((arg) => String(arg)).join(" ")),
+        log: (...args: unknown[]) => output.push(args.map((arg) => String(arg)).join(" ")),
+        error: (...args: unknown[]) => errors.push(args.map((arg) => String(arg)).join(" ")),
+        warn: (...args: unknown[]) => output.push("WARNING: " + args.map((arg) => String(arg)).join(" ")),
+        info: (...args: unknown[]) => output.push("INFO: " + args.map((arg) => String(arg)).join(" ")),
       }
 
       // Create execution context
@@ -72,7 +72,7 @@ export class CompilationService {
       }
 
       // Execute the code with timeout
-      const result = await this.executeWithTimeout(() => {
+      await this.executeWithTimeout(() => {
         const func = new Function("console", "input", safeCode)
         return func(context.console, context.input)
       }, this.EXECUTION_TIMEOUT)
@@ -192,7 +192,7 @@ export class CompilationService {
         output: "HTML code is valid and ready for preview",
         memoryUsage: 1,
       }
-    } catch (error) {
+    } catch {
       return {
         success: false,
         output: "",
@@ -219,7 +219,7 @@ export class CompilationService {
         output: "CSS code is valid",
         memoryUsage: 1,
       }
-    } catch (error) {
+    } catch {
       return {
         success: false,
         output: "",
@@ -298,9 +298,9 @@ export class CompilationService {
       }, timeout)
 
       try {
-        const result = fn()
+        fn()
         clearTimeout(timer)
-        resolve(result)
+        resolve()
       } catch (error) {
         clearTimeout(timer)
         reject(error)

@@ -23,7 +23,7 @@ interface ProjectFile {
 export default function HomePage() {
   const [user, setUser] = useState<User | null>(null)
   const [isLoading, setIsLoading] = useState(true)
-  const [currentProjectId, setCurrentProjectId] = useState<string | undefined>(undefined)
+  const [currentProjectId] = useState<string | undefined>(undefined)
   const [selectedFile, setSelectedFile] = useState<ProjectFile | undefined>(undefined)
   const router = useRouter()
   const supabase = createClient()

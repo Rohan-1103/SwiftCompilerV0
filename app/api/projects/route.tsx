@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
+import { SupabaseClient } from "@supabase/supabase-js"
 
 export async function GET() {
   try {
@@ -84,7 +85,7 @@ export async function POST(request: NextRequest) {
 }
 
 async function createInitialFiles(
-  supabase: any,
+  supabase: SupabaseClient,
   projectId: string,
   userId: string,
   language: string,
